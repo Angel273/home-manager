@@ -10,6 +10,7 @@ import CategoriesView from './components/CategoriesView';
 const App = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [theme, setTheme] = useState(() => localStorage.getItem('hm_theme') || 'dark');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { t, language, setLanguage } = useApp();
 
   useEffect(() => {
@@ -50,45 +51,101 @@ const App = () => {
 
   return (
     <div className={`app-container ${theme === 'light' ? 'light-theme' : ''}`}>
-      {/* Responsive Sidebar */}
-      <aside className="app-sidebar">
-        <div className="sidebar-logo">
+      {/* Mobile Top Header */}
+      <header className="app-mobile-header">
+        <div className="sidebar-logo" style={{ margin: 0, paddingLeft: 0 }}>
           <span>Home Manager</span> 🏠
         </div>
+        <button
+          className="mobile-menu-toggle"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle Menu"
+        >
+          ☰
+        </button>
+      </header>
+
+      {/* Backdrop for mobile drawer */}
+      {isMobileMenuOpen && (
+        <div
+          className="app-mobile-overlay"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Responsive Sidebar */}
+      <aside className={`app-sidebar ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
+        {/* Mobile Header Inside Drawer */}
+        <div className="sidebar-header-mobile">
+          <div className="sidebar-logo" style={{ margin: 0, paddingLeft: 0 }}>
+            <span>Home Manager</span> 🏠
+          </div>
+          <button
+            className="mobile-menu-close"
+            onClick={() => setIsMobileMenuOpen(false)}
+            aria-label="Close Menu"
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Desktop Header */}
+        <div className="sidebar-logo desktop-only">
+          <span>Home Manager</span> 🏠
+        </div>
+
         <nav className="sidebar-menu">
           <button
             className={`menu-item ${activeTab === 'dashboard' ? 'active' : ''}`}
-            onClick={() => setActiveTab('dashboard')}
+            onClick={() => {
+              setActiveTab('dashboard');
+              setIsMobileMenuOpen(false);
+            }}
           >
             <span style={{ fontSize: '1.1rem' }}>🏠</span> {t('dashboard')}
           </button>
           <button
             className={`menu-item ${activeTab === 'calendar' ? 'active' : ''}`}
-            onClick={() => setActiveTab('calendar')}
+            onClick={() => {
+              setActiveTab('calendar');
+              setIsMobileMenuOpen(false);
+            }}
           >
             <span style={{ fontSize: '1.1rem' }}>📅</span> {t('calendar')}
           </button>
           <button
             className={`menu-item ${activeTab === 'inventory' ? 'active' : ''}`}
-            onClick={() => setActiveTab('inventory')}
+            onClick={() => {
+              setActiveTab('inventory');
+              setIsMobileMenuOpen(false);
+            }}
           >
             <span style={{ fontSize: '1.1rem' }}>📦</span> {t('inventory')}
           </button>
           <button
             className={`menu-item ${activeTab === 'recipes' ? 'active' : ''}`}
-            onClick={() => setActiveTab('recipes')}
+            onClick={() => {
+              setActiveTab('recipes');
+              setIsMobileMenuOpen(false);
+            }}
           >
             <span style={{ fontSize: '1.1rem' }}>🍳</span> {t('recipes')}
           </button>
           <button
             className={`menu-item ${activeTab === 'shopping' ? 'active' : ''}`}
-            onClick={() => setActiveTab('shopping')}
+            onClick={() => {
+              setActiveTab('shopping');
+              setIsMobileMenuOpen(false);
+            }}
           >
             <span style={{ fontSize: '1.1rem' }}>🛒</span> {t('shopping')}
           </button>
           <button
             className={`menu-item ${activeTab === 'categories' ? 'active' : ''}`}
-            onClick={() => setActiveTab('categories')}
+            onClick={() => {
+              setActiveTab('categories');
+              setIsMobileMenuOpen(false);
+            }}
           >
             <span style={{ fontSize: '1.1rem' }}>🗂️</span> {t('categories')}
           </button>
